@@ -609,7 +609,7 @@ end
 local function buildCrewRow(crewmem)
     local crewPortrait = buildCrewPortrait(crewmem)
     local nameText = lwui.buildFixedTextBox(0, CREW_LINE_Y_OFFSET + 6, CREW_LINE_NAME_WIDTH, CREW_LINE_HEIGHT, tabOneStandardVisibility, NOOP, CREW_LINE_TEXT_SIZE)
-    nameText.text = crewmem:GetName()
+    nameText.setText(crewmem:GetName())
     
     local horizContainer = lwui.buildHorizontalContainer(3, CREW_LINE_Y_OFFSET, 264, CREW_LINE_HEIGHT + CREW_LINE_Y_PADDING, tabOneStandardVisibility,
         lwui.solidRectRenderFunction(Graphics.GL_Color(.24, .3, .35, .75)),
@@ -652,12 +652,12 @@ local function constructEnhancementsLayout() --todo lwui there might be a better
     local weaponHeaderString = "[style[color:"..colorWeaponText.."]]".."Weapon ".."[[/style]]"
     local armorHeaderString = "[style[color:"..colorArmorText.."]]".."Armor ".."[[/style]]"
     local toolHeaderString = "[style[color:"..colorToolText.."]]".."Tool".."[[/style]]"
-    nameHeader.text = nameHeaderString..weaponHeaderString..armorHeaderString..toolHeaderString
+    nameHeader.setText(nameHeaderString..weaponHeaderString..armorHeaderString..toolHeaderString)
     lwui.addTopLevelObject(nameHeader, LAYER_TABBED_WINDOW)
     
     --Lower right corner
     mDescriptionHeader = lwui.buildFixedTextBox(645, 348, 225, 35, tabOneStandardVisibility, NOOP, 18)--TODO AALL FIX
-    mDescriptionHeader.text = NO_ITEM_SELECTED_TEXT
+    mDescriptionHeader.setText(NO_ITEM_SELECTED_TEXT)
     lwui.addTopLevelObject(mDescriptionHeader, LAYER_TABBED_WINDOW)
     --print("lwui added tabbed window")
     mDescriptionTextBox = lwui.buildDynamicHeightTextBox(0, 0, 245, 90, tabOneStandardVisibility, NOOP, 10)
@@ -667,7 +667,7 @@ local function constructEnhancementsLayout() --todo lwui there might be a better
     --Upper right corner
     --It's a bunch of inventory buttons, representing how many slots you have to hold this stuff you don't have equipped currently.
     local inventoryHeader = lwui.buildFixedTextBox(622, TAB_TOP, 220, 26, tabOneStandardVisibility, NOOP, 14)
-    inventoryHeader.text = "Inventory"
+    inventoryHeader.setText("Inventory")
     lwui.addTopLevelObject(inventoryHeader, LAYER_TABBED_WINDOW)
     lwui.addTopLevelObject(buildInventoryContainer(), LAYER_TABBED_WINDOW)
     local trashY = 70
@@ -676,7 +676,7 @@ local function constructEnhancementsLayout() --todo lwui there might be a better
         tabOneStandardVisibility, lwui.spriteRenderFunction("items/trash.png"), inventoryFilterFunctionAny, trashItem, NOOP)
     lwui.addTopLevelObject(trashButton, LAYER_TABBED_WINDOW)
     local trashHeader = lwui.buildFixedTextBox(trashX - 2, 252 + trashY, 60, 35, tabOneStandardVisibility, NOOP, 16)
-    trashHeader.text = "Sell"
+    trashHeader.setText("Sell")
     lwui.addTopLevelObject(trashHeader, LAYER_TABBED_WINDOW)
 end
 
@@ -690,7 +690,7 @@ local function updateGuiNames()
         local speciesBox = crewContainer.objects[1]
         local nameBox = crewContainer.objects[2]
         if nameBox.className == lwui.classNames.FIXED_TEXT_BOX then
-            nameBox.text = crewmem:GetName()
+            nameBox.setText(crewmem:GetName())
         end
         if speciesBox.updateCrewPortrait then
             speciesBox.updateCrewPortrait(crewmem)
@@ -854,13 +854,13 @@ end, function(tabName)
             buttonContents = lwui.mClickedObject.item
         end
         if (buttonContents) then
-            mDescriptionHeader.text = buttonContents.name
-            mDescriptionTextBox.text = "Type: "..buttonContents.itemType.."\n"..buttonContents.description.."\nSell Value: "..buttonContents.sellValue.."~"
+            mDescriptionHeader.setText(buttonContents.name)
+            mDescriptionTextBox.setText("Type: "..buttonContents.itemType.."\n"..buttonContents.description.."\nSell Value: "..buttonContents.sellValue.."~")
         end
         
         if not (mTabbedWindow == ENHANCEMENTS_TAB_NAME) then
-            mDescriptionHeader.text = NO_ITEM_SELECTED_TEXT
-            mDescriptionTextBox.text = ""
+            mDescriptionHeader.setText(NO_ITEM_SELECTED_TEXT)
+            mDescriptionTextBox.setText("")
             updateGui()
         end
     end
